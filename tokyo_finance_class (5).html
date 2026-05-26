@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두근두근, 떠나요 도쿄로! - 금융일반 수업</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #FF6B35;
+    --primary-light: #FFF0EB;
+    --secondary: #3A86FF;
+    --secondary-light: #EBF2FF;
+    --accent: #FFD60A;
+    --success: #2EC4B6;
+    --success-light: #E8FAF9;
+    --danger: #E63946;
+    --danger-light: #FEE8E9;
+    --dark: #1D1D2E;
+    --gray: #6B7280;
+    --light-gray: #F3F4F6;
+    --border: #E5E7EB;
+    --white: #FFFFFF;
+    --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --font-kr: 'Noto Sans KR', sans-serif;
+    --font-en: 'Nunito', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-kr);
+    background: linear-gradient(135deg, #667eea08 0%, #f093fb08 100%);
+    background-color: #F8F9FF;
+    min-height: 100vh;
+    color: var(--dark);
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, var(--primary) 0%, #FF8C55 100%);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(255,107,53,0.35);
+  }
+  .header-emoji { font-size: 32px; }
+  .header-title { color: white; font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
+  .header-sub { color: rgba(255,255,255,0.85); font-size: 13px; margin-top: 2px; }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1.5px solid rgba(255,255,255,0.4);
+  }
+
+  /* ── NAV TABS ── */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    padding: 0 16px;
+    overflow-x: auto;
+    position: sticky;
+    top: 80px;
+    z-index: 99;
+  }
+  .tab-btn {
+    padding: 14px 20px;
+    border: none;
+    background: transparent;
+    font-family: var(--font-kr);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 700;
+  }
+  .tab-btn:hover:not(.active) { color: var(--dark); background: var(--light-gray); }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title span { font-size: 20px; }
+
+  /* ── INTRO SECTION ── */
+  .mission-box {
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8C55 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .mission-box::before {
+    content: '✈️';
+    position: absolute;
+    font-size: 80px;
+    opacity: 0.12;
+    right: 20px;
+    top: 10px;
+  }
+  .mission-box h2 { font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+  .mission-box p { font-size: 15px; opacity: 0.92; line-height: 1.6; }
+
+  .mission-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .step-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .step-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--card-shadow); }
+  .step-card .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: 900;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .step-card .step-emoji { font-size: 26px; margin-bottom: 8px; }
+  .step-card .step-title { font-size: 14px; font-weight: 700; color: var(--dark); }
+  .step-card .step-desc { font-size: 12px; color: var(--gray); margin-top: 4px; line-height: 1.4; }
+
+  /* ── EXCHANGE RATE CALCULATOR ── */
+  .rate-display {
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border: 2px solid var(--primary);
+  }
+  .rate-label { font-size: 13px; color: var(--primary); font-weight: 700; }
+  .rate-value { font-size: 28px; font-weight: 900; color: var(--primary); font-family: var(--font-en); }
+  .rate-unit { font-size: 14px; color: var(--primary); margin-top: 2px; }
+
+  .rate-slider-wrap { margin-bottom: 20px; }
+  .rate-slider-wrap label {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--gray); margin-bottom: 8px; font-weight: 500;
+  }
+  input[type=range] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    background: linear-gradient(to right, var(--primary) 0%, var(--primary) var(--val, 50%), var(--border) var(--val, 50%), var(--border) 100%);
+    border-radius: 4px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(255,107,53,0.4);
+    border: 3px solid white;
+  }
+
+  .spots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .spot-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .spot-card:hover { border-color: var(--secondary); transform: translateY(-2px); box-shadow: var(--card-shadow); }
+  .spot-card.selected { border-color: var(--secondary); background: var(--secondary-light); }
+  .spot-emoji { font-size: 36px; text-align: center; padding: 16px 0 8px; background: var(--light-gray); }
+  .spot-info { padding: 12px; }
+  .spot-name { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .spot-desc { font-size: 11px; color: var(--gray); margin-bottom: 8px; line-height: 1.4; }
+  .spot-price-row { display: flex; justify-content: space-between; align-items: center; }
+  .spot-yen { font-size: 12px; color: var(--gray); }
+  .spot-krw { font-size: 15px; font-weight: 900; color: var(--secondary); font-family: var(--font-en); }
+  .spot-diff { font-size: 11px; margin-top: 4px; font-weight: 700; }
+  .spot-diff.up { color: var(--danger); }
+  .spot-diff.down { color: var(--success); }
+
+  .budget-box {
+    background: linear-gradient(135deg, var(--secondary) 0%, #5B9AFF 100%);
+    border-radius: 14px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+  }
+  .budget-label { font-size: 14px; opacity: 0.9; margin-bottom: 6px; }
+  .budget-value { font-size: 36px; font-weight: 900; font-family: var(--font-en); }
+
+  /* ── FEE CALCULATOR ── */
+  .fee-types { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .fee-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .fee-card.active-card { border-color: var(--primary); background: var(--primary-light); }
+  .fee-emoji { font-size: 28px; margin-bottom: 8px; }
+  .fee-name { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .fee-pct { font-size: 20px; font-weight: 900; color: var(--primary); font-family: var(--font-en); }
+  .fee-pct span { font-size: 12px; font-weight: 400; color: var(--gray); }
+
+  .payment-input-row {
+    display: flex; gap: 12px; align-items: center; margin-bottom: 16px;
+  }
+  .payment-input-row label { font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--gray); }
+  .amount-input {
+    flex: 1;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: var(--font-en);
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .amount-input:focus { border-color: var(--secondary); }
+
+  .fee-result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fee-result-card {
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .fee-result-card.normal { background: var(--danger-light); border: 1.5px solid #FECACA; }
+  .fee-result-card.travel { background: var(--success-light); border: 1.5px solid #A7F3D0; }
+  .fee-result-label { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .fee-result-label.normal { color: var(--danger); }
+  .fee-result-label.travel { color: var(--success); }
+  .fee-result-amount { font-size: 22px; font-weight: 900; font-family: var(--font-en); color: var(--dark); }
+  .fee-result-fee { font-size: 12px; color: var(--gray); margin-top: 4px; }
+  .fee-save { margin-top: 12px; background: var(--accent); border-radius: 10px; padding: 12px; text-align: center; }
+  .fee-save-label { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .fee-save-amount { font-size: 20px; font-weight: 900; color: var(--dark); font-family: var(--font-en); }
+
+  .dcc-box {
+    background: var(--danger-light);
+    border: 2px solid #FECACA;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 16px;
+  }
+  .dcc-title { font-size: 16px; font-weight: 700; color: var(--danger); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .dcc-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #FECACA; }
+  .dcc-row:last-child { border-bottom: none; }
+  .dcc-label { font-size: 13px; color: var(--gray); }
+  .dcc-value { font-size: 14px; font-weight: 700; color: var(--dark); font-family: var(--font-en); }
+  .dcc-prevention { background: var(--success-light); border-radius: 10px; padding: 14px; margin-top: 12px; }
+  .dcc-prevention p { font-size: 13px; color: #065F46; line-height: 1.6; }
+
+  /* ── SAVINGS CALCULATOR ── */
+  .savings-scenario {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;
+  }
+  .scenario-card {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .scenario-card.active-sc { border-color: var(--success); background: var(--success-light); }
+  .scenario-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .scenario-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+  .savings-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .input-group label { font-size: 12px; color: var(--gray); margin-bottom: 6px; display: block; font-weight: 500; }
+  .input-group input {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-family: var(--font-en);
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-group input:focus { border-color: var(--success); }
+
+  .result-timeline {
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .timeline-header {
+    background: linear-gradient(135deg, var(--success) 0%, #00D9D0 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .timeline-header .tl-label { font-size: 14px; opacity: 0.9; }
+  .timeline-header .tl-value { font-size: 28px; font-weight: 900; font-family: var(--font-en); }
+  .timeline-rows { border: 2px solid var(--border); border-top: none; border-radius: 0 0 14px 14px; }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr;
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-row.header { background: var(--light-gray); font-weight: 700; font-size: 12px; color: var(--gray); }
+  .profit { color: var(--success); font-weight: 700; }
+  .loss { color: var(--danger); font-weight: 700; }
+
+  /* ── QUIZ SECTION ── */
+  .quiz-progress {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+  .quiz-progress-bar {
+    flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.4s;
+  }
+  .quiz-progress-label { font-size: 13px; color: var(--gray); font-weight: 700; white-space: nowrap; font-family: var(--font-en); }
+
+  .quiz-card-wrap { perspective: 1000px; }
+  .quiz-card-inner {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--card-shadow);
+    border: 2px solid var(--border);
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  .quiz-category {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--primary); background: var(--primary-light);
+    padding: 4px 12px; border-radius: 20px;
+    display: inline-block; margin-bottom: 16px;
+  }
+  .quiz-q { font-size: 18px; font-weight: 700; color: var(--dark); line-height: 1.5; margin-bottom: 20px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-family: var(--font-kr);
+    color: var(--dark);
+    background: var(--white);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+  .quiz-opt.correct { border-color: var(--success); background: var(--success-light); color: #065F46; font-weight: 700; }
+  .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); font-weight: 700; }
+  .quiz-opt-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--light-gray);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--gray);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .quiz-opt.correct .quiz-opt-num { background: var(--success); color: white; }
+  .quiz-opt.wrong .quiz-opt-num { background: var(--danger); color: white; }
+  .quiz-feedback {
+    margin-top: 16px;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-feedback.correct-fb { background: var(--success-light); color: #065F46; border: 1.5px solid #A7F3D0; }
+  .quiz-feedback.wrong-fb { background: var(--danger-light); color: var(--danger); border: 1.5px solid #FECACA; }
+  .quiz-next-btn {
+    display: none;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary) 0%, #FF8C55 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: var(--font-kr);
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .quiz-next-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .score-board {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    color: white;
+    display: none;
+  }
+  .score-emoji { font-size: 56px; margin-bottom: 12px; }
+  .score-main { font-size: 48px; font-weight: 900; font-family: var(--font-en); }
+  .score-label { font-size: 16px; opacity: 0.9; margin-top: 4px; }
+  .score-msg { font-size: 18px; font-weight: 700; margin-top: 16px; }
+  .score-restart-btn {
+    margin-top: 20px;
+    padding: 12px 32px;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: var(--font-kr);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .score-restart-btn:hover { background: rgba(255,255,255,0.35); }
+
+  /* ── AI HELPER ── */
+  .ai-chat-box {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .ai-chat-header {
+    background: linear-gradient(135deg, #1D1D2E 0%, #2D2D42 100%);
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ai-indicator { width: 10px; height: 10px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .ai-chat-title { font-size: 15px; font-weight: 700; }
+  .ai-chat-subtitle { font-size: 12px; opacity: 0.7; margin-left: auto; }
+  .ai-chat-messages {
+    background: var(--light-gray);
+    padding: 16px;
+    height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ai-msg {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .ai-msg.bot {
+    background: var(--white);
+    color: var(--dark);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    border-radius: 4px 12px 12px 12px;
+  }
+  .ai-msg.user {
+    background: var(--secondary);
+    color: white;
+    align-self: flex-end;
+    border-radius: 12px 4px 12px 12px;
+  }
+  .ai-chat-input-row {
+    display: flex;
+    padding: 12px;
+    background: var(--white);
+    gap: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .ai-chat-input {
+    flex: 1;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: var(--font-kr);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .ai-chat-input:focus { border-color: var(--secondary); }
+  .ai-send-btn {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font-kr);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ai-send-btn:hover { opacity: 0.9; }
+  .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .ai-prompt-chips {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+  }
+  .chip {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-family: var(--font-kr);
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--secondary); background: var(--secondary-light); color: var(--secondary); }
+
+  .typing-indicator {
+    display: flex; align-items: center; gap: 4px; padding: 8px 12px;
+  }
+  .typing-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gray);
+    animation: typing 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .mission-steps, .spots-grid, .fee-types { grid-template-columns: 1fr 1fr; }
+    .savings-scenario, .savings-inputs, .fee-result-grid { grid-template-columns: 1fr; }
+    .tl-row { font-size: 12px; gap: 6px; }
+    .quiz-q { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="header-emoji">✈️</span>
+  <div>
+    <div class="header-title">두근두근, 떠나요 도쿄로!</div>
+    <div class="header-sub">금융일반 · 학습영역 3 · 은행</div>
+  </div>
+  <div class="header-badge">🎓 수업용 학습 도구</div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showSection('intro')">🗺️ 수업 안내</button>
+  <button class="tab-btn" onclick="showSection('savings')">🏦 여행 자금 모으기</button>
+  <button class="tab-btn" onclick="showSection('fees')">💳 환전하기</button>
+  <button class="tab-btn" onclick="showSection('exchange')">💱 환율 계산기</button>
+  <button class="tab-btn" onclick="showSection('quiz')">🎯 퀴즈</button>
+  <button class="tab-btn" onclick="showSection('ai')">🤖 AI 도우미</button>
+</nav>
+
+<main class="main">
+
+<!-- ══════════ SECTION 1: 수업 안내 ══════════ -->
+<section id="intro" class="section active">
+  <div class="mission-box">
+    <h2>🎉 도쿄 여행 미션 시작!</h2>
+    <p>고졸 취업 우수 학생으로 선정되어 도쿄행 왕복 항공권을 받았습니다.<br>이제 여행 준비를 시작해볼까요? 3가지 금융 미션을 완료해보세요!</p>
+  </div>
+
+  <div class="mission-steps">
+    <div class="step-card" onclick="showSection('savings')">
+      <div class="step-num">1</div>
+      <div class="step-emoji">🏦</div>
+      <div class="step-title">여행 자금 모으기</div>
+      <div class="step-desc">외화 예금으로 환차익 노리기</div>
+    </div>
+    <div class="step-card" onclick="showSection('fees')">
+      <div class="step-num">2</div>
+      <div class="step-emoji">💳</div>
+      <div class="step-title">환전하기</div>
+      <div class="step-desc">수수료 종류와 카드사 수익구조 파악</div>
+    </div>
+    <div class="step-card" onclick="showSection('exchange')">
+      <div class="step-num">3</div>
+      <div class="step-emoji">💱</div>
+      <div class="step-title">도쿄 완전 정복</div>
+      <div class="step-desc">환율 적용해서 여행 경비 계산하기</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📖</span> 오늘 수업에서 배울 핵심 개념</div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div style="background: var(--primary-light); border-radius: 12px; padding: 16px; border-left: 4px solid var(--primary);">
+        <div style="font-weight:700; color: var(--primary); margin-bottom: 6px;">💱 환율이란?</div>
+        <div style="font-size:13px; color: var(--gray); line-height:1.6;">두 나라 화폐의 교환 비율. 원/100엔이란 엔화 100엔을 원화로 교환할 때의 가격을 의미해요.</div>
+      </div>
+      <div style="background: var(--secondary-light); border-radius: 12px; padding: 16px; border-left: 4px solid var(--secondary);">
+        <div style="font-weight:700; color: var(--secondary); margin-bottom: 6px;">💳 환전 수수료</div>
+        <div style="font-size:13px; color: var(--gray); line-height:1.6;">현금 환전, 카드 결제, ATM 출금 시 각각 다른 수수료가 붙어요. 어떻게 하면 절약할 수 있을까요?</div>
+      </div>
+      <div style="background: var(--success-light); border-radius: 12px; padding: 16px; border-left: 4px solid var(--success);">
+        <div style="font-weight:700; color: var(--success); margin-bottom: 6px;">🏦 외화 예금</div>
+        <div style="font-size:13px; color: var(--gray); line-height:1.6;">엔화로 예금하면? 환율이 오를 때 이익(환차익), 내릴 때 손실(환차손)이 발생해요.</div>
+      </div>
+      <div style="background: #FFF9E6; border-radius: 12px; padding: 16px; border-left: 4px solid var(--accent);">
+        <div style="font-weight:700; color: #92610A; margin-bottom: 6px;">⚠️ DCC 주의!</div>
+        <div style="font-size:13px; color: var(--gray); line-height:1.6;">해외에서 원화결제(DCC)를 선택하면 3~8% 추가 수수료가 붙어요. 반드시 현지 통화로 결제하세요!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background: linear-gradient(135deg, #1D1D2E 0%, #2D2D42 100%); border: none;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+      <span style="font-size:24px;">🤖</span>
+      <div style="color:white;">
+        <div style="font-size:16px; font-weight:700;">AI 활용 수업 활동</div>
+        <div style="font-size:12px; opacity:0.7; margin-top:2px;">이 수업에서 AI를 어떻게 활용하나요?</div>
+      </div>
+    </div>
+    <div style="display:grid; gap:10px;">
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:14px; display:flex; gap:12px; align-items:flex-start;">
+        <span style="font-size:20px; flex-shrink:0;">💬</span>
+        <div>
+          <div style="color:white; font-size:14px; font-weight:700; margin-bottom:4px;">AI 금융 질문 답변기</div>
+          <div style="color:rgba(255,255,255,0.7); font-size:12px; line-height:1.5;">환율, 수수료, 외화 예금에 대해 AI에게 질문하고 답변을 수업에서 공유해보세요.</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:14px; display:flex; gap:12px; align-items:flex-start;">
+        <span style="font-size:20px; flex-shrink:0;">🧮</span>
+        <div>
+          <div style="color:white; font-size:14px; font-weight:700; margin-bottom:4px;">실시간 환율 계산기</div>
+          <div style="color:rgba(255,255,255,0.7); font-size:12px; line-height:1.5;">환율 슬라이더를 조작하면서 여행 경비가 어떻게 달라지는지 직접 계산해보세요.</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:14px; display:flex; gap:12px; align-items:flex-start;">
+        <span style="font-size:20px; flex-shrink:0;">🎯</span>
+        <div>
+          <div style="color:white; font-size:14px; font-weight:700; margin-bottom:4px;">금융 퀴즈 배틀</div>
+          <div style="color:rgba(255,255,255,0.7); font-size:12px; line-height:1.5;">수업 마무리 퀴즈로 배운 내용을 점검하고 최고 점수에 도전해보세요!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SECTION 2: 환율 계산기 ══════════ -->
+<section id="exchange" class="section">
+  <div class="card">
+    <div class="card-title"><span>💱</span> 오늘의 환율 설정</div>
+    <div class="rate-display">
+      <div>
+        <div class="rate-label">현재 환율 (원/100엔)</div>
+        <div class="rate-unit">엔화 100엔 = 아래 원화</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="rate-value" id="rateDisplay">950</div>
+        <div class="rate-unit">원</div>
+      </div>
+    </div>
+    <div class="rate-slider-wrap">
+      <label>
+        <span>환율 범위: 850원 (엔저)</span>
+        <span>1,050원 (엔고)</span>
+      </label>
+      <input type="range" id="rateSlider" min="850" max="1050" value="950" oninput="updateRate(this.value)" style="--val: 50%;">
+    </div>
+    <p style="font-size:13px; color:var(--gray); margin-top:8px;">💡 <strong>2026년 5월 현재 실제 환율은 약 950~955원/100엔</strong> 수준입니다. 슬라이더를 움직여 환율이 변할 때 여행 비용이 어떻게 달라지는지 확인해보세요!</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>🗺️</span> 도쿄 명소별 입장료 계산</div>
+    <div class="spots-grid" id="spotsGrid">
+      <!-- JS로 생성 -->
+    </div>
+    <div class="budget-box">
+      <div class="budget-label">선택한 명소 총 예상 경비</div>
+      <div class="budget-value" id="totalBudget">0원</div>
+    </div>
+    <p style="font-size:13px; color:rgba(255,255,255,0.8); margin-top:12px; text-align:center;">명소를 클릭해서 선택/해제 해보세요!</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📊</span> 환율 변동 영향 분석</div>
+    <div id="rateAnalysis"></div>
+    <div style="background: var(--primary-light); border-radius: 12px; padding: 16px; margin-top: 12px;">
+      <p style="font-size:14px; color: var(--dark); font-weight:700; margin-bottom:8px;">🤔 생각해 봅시다</p>
+      <p style="font-size:13px; color: var(--gray); line-height:1.6;">환율이 지난달보다 <strong id="rateChange">0원</strong> 올랐다면, 같은 여행에 <strong id="extraCost">0원</strong> 더 필요합니다. 언제 환전하는 것이 유리할까요?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SECTION 3: 수수료 분석 ══════════ -->
+<section id="fees" class="section">
+  <div class="card">
+    <div class="card-title"><span>💳</span> 해외 결제 수수료 3종 비교</div>
+    <div class="fee-types">
+      <div class="fee-card" id="fc1" onclick="toggleFeeCard(1)">
+        <div class="fee-emoji">💵</div>
+        <div class="fee-name">환전 수수료</div>
+        <div class="fee-pct">1.5~2.5%<span>/건</span></div>
+        <div style="font-size:11px; color:var(--gray); margin-top:6px; line-height:1.4;">현금으로 바꿀 때 은행이 가져가는 비용</div>
+      </div>
+      <div class="fee-card" id="fc2" onclick="toggleFeeCard(2)">
+        <div class="fee-emoji">🌐</div>
+        <div class="fee-name">해외 카드 결제</div>
+        <div class="fee-pct">1~3%<span>/건</span></div>
+        <div style="font-size:11px; color:var(--gray); margin-top:6px; line-height:1.4;">비자/마스터 국제 브랜드 + 카드사 마진</div>
+      </div>
+      <div class="fee-card" id="fc3" onclick="toggleFeeCard(3)">
+        <div class="fee-emoji">🏧</div>
+        <div class="fee-name">ATM 출금</div>
+        <div class="fee-pct">2~4%<span>/건</span></div>
+        <div style="font-size:11px; color:var(--gray); margin-top:6px; line-height:1.4;">해외 ATM 출금 시 현지 수수료 포함</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>🧮</span> 수수료 계산기 — 일반 카드 vs 트래블 카드</div>
+    <div class="payment-input-row">
+      <label>결제 금액 (엔)</label>
+      <input type="number" class="amount-input" id="payAmount" value="10000" oninput="calcFees()" placeholder="엔화 금액 입력">
+      <span style="font-size:14px; color:var(--gray);">엔</span>
+    </div>
+    <div class="fee-result-grid">
+      <div class="fee-result-card normal">
+        <div class="fee-result-label normal">일반 해외 카드</div>
+        <div class="fee-result-amount" id="normalTotal">0원</div>
+        <div class="fee-result-fee" id="normalFee">수수료 0원</div>
+      </div>
+      <div class="fee-result-card travel">
+        <div class="fee-result-label travel">🏆 트래블 카드</div>
+        <div class="fee-result-amount" id="travelTotal">0원</div>
+        <div class="fee-result-fee">수수료 0원 (완전 무료!)</div>
+      </div>
+    </div>
+    <div class="fee-save">
+      <div class="fee-save-label">💰 트래블 카드로 절약하는 금액</div>
+      <div class="fee-save-amount" id="feeSave">0원</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>⚠️</span> DCC (원화 결제 서비스) 주의</div>
+    <div class="dcc-box">
+      <div class="dcc-title">⚠️ DCC란 무엇인가요?</div>
+      <div class="dcc-row">
+        <span class="dcc-label">정식 명칭</span>
+        <span class="dcc-value">Dynamic Currency Conversion (동적 통화 변환)</span>
+      </div>
+      <div class="dcc-row">
+        <span class="dcc-label">개념</span>
+        <span class="dcc-value" style="font-family:var(--font-kr); font-size:13px; text-align:right;">해외에서 원화(KRW)로 결제하는 서비스</span>
+      </div>
+      <div class="dcc-row">
+        <span class="dcc-label">추가 수수료</span>
+        <span class="dcc-value" style="color:var(--danger);">3~8% 추가 부과</span>
+      </div>
+      <div class="dcc-row">
+        <span class="dcc-label">피해 예방</span>
+        <span class="dcc-value" style="color:var(--success); font-family:var(--font-kr); font-size:12px; text-align:right;">결제 시 반드시 "JPY (엔화)" 선택!</span>
+      </div>
+      <div class="dcc-prevention">
+        <p>✅ <strong>예방 방법:</strong> 해외 카드 단말기에서 결제할 때 "원화(KRW)로 결제하시겠습니까?" 라고 물어보면 <strong>반드시 "NO"를 선택</strong>하고 현지 통화(JPY)로 결제하세요. 트래블 카드라도 DCC 선택 시 추가 수수료가 붙습니다!</p>
+      </div>
+    </div>
+
+    <div style="margin-top:16px; background:var(--secondary-light); border-radius:12px; padding:16px;">
+      <p style="font-size:14px; font-weight:700; color:var(--secondary); margin-bottom:10px;">🤔 생각해봅시다: 트래블 카드는 수수료가 0원인데 어떻게 돈을 버나요?</p>
+      <div style="font-size:13px; color:var(--gray); line-height:1.7;">
+        답: 고객 수수료 → 0원 / 가맹점 수수료 → 💰 현지 매장으로부터 수수료 수취!<br>
+        <strong>혁신적인 수익 구조:</strong> 자체 클라우드 결제 시스템으로 중간 수수료를 없애고, 가맹점에서 직접 받는 구조로 전환했습니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SECTION 4: 여행 자금 모으기 ══════════ -->
+<section id="savings" class="section">
+
+  <!-- 파트 선택 탭 -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+    <div id="partBtn1" onclick="switchPart(1)" style="border:2px solid var(--success); background:var(--success-light); border-radius:14px; padding:18px; text-align:center; cursor:pointer; transition:all 0.2s;">
+      <div style="font-size:26px; margin-bottom:6px;">💴</div>
+      <div style="font-size:15px; font-weight:700; color:var(--success);">PART 1. 외화 예금</div>
+      <div style="font-size:12px; color:var(--gray); margin-top:4px;">엔화로 저축 → 환차익 노리기</div>
+    </div>
+    <div id="partBtn2" onclick="switchPart(2)" style="border:2px solid var(--border); background:var(--white); border-radius:14px; padding:18px; text-align:center; cursor:pointer; transition:all 0.2s;">
+      <div style="font-size:26px; margin-bottom:6px;">🏦</div>
+      <div style="font-size:15px; font-weight:700; color:var(--gray);">PART 2. 원화 예·적금</div>
+      <div style="font-size:12px; color:var(--gray); margin-top:4px;">원화로 저축 → 이자로 여행비 마련</div>
+    </div>
+  </div>
+
+  <!-- ── PART 1: 외화 예금 ── -->
+  <div id="part1">
+    <div class="card">
+      <div class="card-title"><span>💴</span> 외화 예금이란?</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+        <div style="background:var(--success-light); border-radius:12px; padding:14px; border-left:4px solid var(--success);">
+          <div style="font-weight:700; color:var(--success); font-size:13px; margin-bottom:6px;">✅ 장점</div>
+          <div style="font-size:12px; color:var(--gray); line-height:1.7;">• 환율 상승 시 <strong>환차익</strong> 발생<br>• 환차익은 <strong>비과세</strong><br>• 여행 시 환전 불필요<br>• 환율 유리할 때 미리 확보</div>
+        </div>
+        <div style="background:var(--danger-light); border-radius:12px; padding:14px; border-left:4px solid var(--danger);">
+          <div style="font-weight:700; color:var(--danger); font-size:13px; margin-bottom:6px;">⚠️ 단점</div>
+          <div style="font-size:12px; color:var(--gray); line-height:1.7;">• 환율 하락 시 <strong>환차손</strong> 발생<br>• 원금 손실 가능<br>• 이자소득세 <strong>15.4%</strong> 과세<br>• 금리가 원화 예금보다 낮음</div>
+        </div>
+      </div>
+      <div style="background:#FFF9E6; border:2px solid var(--accent); border-radius:12px; padding:14px;">
+        <p style="font-size:13px; color:#92610A; line-height:1.7;"><strong>핵심 개념 정리</strong><br>
+        🔺 <strong>환차익</strong>: 예금 후 환율이 올라서 생기는 이익 (비과세)<br>
+        🔻 <strong>환차손</strong>: 예금 후 환율이 내려서 생기는 손실<br>
+        💸 <strong>이자소득세</strong>: 이자에 대해서만 15.4% 과세</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📈</span> 환율 시나리오 선택</div>
+      <div class="savings-scenario">
+        <div class="scenario-card active-sc" id="sc1" onclick="selectScenario(1)">
+          <div class="scenario-title">📈 환율 상승 시나리오</div>
+          <div class="scenario-desc">지금 엔화 예금 → 여행 때 환율이 올라 이익 발생 (환차익)</div>
+        </div>
+        <div class="scenario-card" id="sc2" onclick="selectScenario(2)">
+          <div class="scenario-title">📉 환율 하락 시나리오</div>
+          <div class="scenario-desc">지금 엔화 예금 → 여행 때 환율이 내려 손실 발생 (환차손)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🧮</span> 외화 예금 수익 시뮬레이터</div>
+      <div class="savings-inputs">
+        <div class="input-group">
+          <label>원화 투자금액 (원)</label>
+          <input type="number" id="investKRW" value="1000000" oninput="calcSavings()">
+        </div>
+        <div class="input-group">
+          <label>현재 환율 (원/100엔)</label>
+          <input type="number" id="currentRate2" value="950" oninput="calcSavings()">
+        </div>
+        <div class="input-group">
+          <label>여행 시 예상 환율 (원/100엔)</label>
+          <input type="number" id="futureRate" value="980" oninput="calcSavings()">
+        </div>
+        <div class="input-group">
+          <label>외화 예금 금리 (연 %)</label>
+          <input type="number" id="depositRate" value="2.5" step="0.1" oninput="calcSavings()">
+        </div>
+      </div>
+      <div class="result-timeline" id="savingsResult"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🏛️</span> 은행별 외화 예금 상품 예시</div>
+      <div style="display:grid; gap:10px;">
+        <div style="border:1.5px solid var(--border); border-radius:12px; padding:14px; display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#004A97;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:12px;">KB</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">KB국민은행 스타 외화 예금</div>
+            <div style="font-size:12px;color:var(--gray);margin-top:3px;">환전 우대율 최대 90%, 모바일 앱 환전 시 추가 우대</div>
+          </div>
+        </div>
+        <div style="border:1.5px solid var(--border); border-radius:12px; padding:14px; display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#0046FF;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:12px;">신한</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">신한은행 쏠(SOL) 외화 적금</div>
+            <div style="font-size:12px;color:var(--gray);margin-top:3px;">매달 일정액 엔화 적립, 환율 알림 서비스 제공</div>
+          </div>
+        </div>
+        <div style="border:1.5px solid var(--border); border-radius:12px; padding:14px; display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#F77F00;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:12px;">하나</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">하나은행 외화 보통예금</div>
+            <div style="font-size:12px;color:var(--gray);margin-top:3px;">하나머니 외환 우대쿠폰 제공, 인터넷 환전 수수료 최대 80% 우대</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--gray);margin-top:12px;">※ 위 내용은 교육 목적 예시입니다. 실제 혜택은 은행 홈페이지에서 확인하세요.</p>
+    </div>
+  </div>
+
+  <!-- ── PART 2: 원화 예·적금 ── -->
+  <div id="part2" style="display:none;">
+    <div class="card">
+      <div class="card-title"><span>🏦</span> 예금 vs 적금, 무엇이 다를까?</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+        <div style="border:2px solid var(--secondary); border-radius:14px; overflow:hidden;">
+          <div style="background:var(--secondary); color:white; padding:12px 16px; font-weight:700; font-size:14px;">🏦 예금 (거치식)</div>
+          <div style="padding:14px; font-size:13px; color:var(--gray); line-height:1.8;">
+            <div>• 목돈을 한 번에 맡기는 방식</div>
+            <div>• 만기 시 원금 + 이자 수령</div>
+            <div>• 금리: 연 <strong>3~4%</strong> 수준</div>
+            <div>• 적합: 목돈이 있는 경우</div>
+            <div style="margin-top:8px; background:var(--secondary-light); border-radius:8px; padding:8px; font-size:12px; color:var(--secondary); font-weight:700;">예) 100만원 예치 → 만기에 이자 수령</div>
+          </div>
+        </div>
+        <div style="border:2px solid var(--primary); border-radius:14px; overflow:hidden;">
+          <div style="background:var(--primary); color:white; padding:12px 16px; font-weight:700; font-size:14px;">💰 적금 (적립식)</div>
+          <div style="padding:14px; font-size:13px; color:var(--gray); line-height:1.8;">
+            <div>• 매달 일정 금액을 납입</div>
+            <div>• 만기 시 원금 + 이자 수령</div>
+            <div>• 금리: 연 <strong>3.5~5%</strong> 수준</div>
+            <div>• 적합: 꾸준히 모으는 경우</div>
+            <div style="margin-top:8px; background:var(--primary-light); border-radius:8px; padding:8px; font-size:12px; color:var(--primary); font-weight:700;">예) 매달 10만원 납입 → 만기에 이자 수령</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--light-gray); border-radius:12px; padding:14px; font-size:13px; color:var(--gray); line-height:1.7;">
+        💡 <strong style="color:var(--dark);">세금:</strong> 이자소득의 <strong>15.4%</strong> (이자소득세 14% + 지방소득세 1.4%) 과세 &nbsp;|&nbsp;
+        <strong style="color:var(--dark);">원금 보장:</strong> ✅ 예금자보호법으로 <strong>5,000만원까지</strong> 보장
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🧮</span> 원화 예·적금 이자 계산기</div>
+      <div style="display:flex; gap:10px; margin-bottom:14px; background:var(--light-gray); border-radius:10px; padding:6px;">
+        <button id="typeBtn1" onclick="switchDepositType('deposit')" style="flex:1; padding:10px; border:none; border-radius:8px; font-family:var(--font-kr); font-size:14px; font-weight:700; background:var(--secondary); color:white; cursor:pointer; transition:all 0.2s;">🏦 예금</button>
+        <button id="typeBtn2" onclick="switchDepositType('savings')" style="flex:1; padding:10px; border:none; border-radius:8px; font-family:var(--font-kr); font-size:14px; font-weight:700; background:transparent; color:var(--gray); cursor:pointer; transition:all 0.2s;">💰 적금</button>
+      </div>
+      <div class="savings-inputs">
+        <div class="input-group" id="principalGroup">
+          <label id="principalLabel">예치 금액 (원)</label>
+          <input type="number" id="krwPrincipal" value="1000000" oninput="calcKRWSavings()">
+        </div>
+        <div class="input-group">
+          <label>금리 (연 %)</label>
+          <input type="number" id="krwRate" value="3.5" step="0.1" oninput="calcKRWSavings()">
+        </div>
+        <div class="input-group">
+          <label>기간 (개월)</label>
+          <input type="number" id="krwMonths" value="12" oninput="calcKRWSavings()">
+        </div>
+        <div class="input-group">
+          <label>여행 목표 금액 (원)</label>
+          <input type="number" id="travelGoal" value="500000" oninput="calcKRWSavings()">
+        </div>
+      </div>
+      <div id="krwSavingsResult"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🏛️</span> 은행별 여행 적금 상품 예시</div>
+      <div style="display:grid; gap:10px;">
+        <div style="border:1.5px solid var(--border); border-radius:12px; padding:14px; display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#004A97;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:12px;">KB</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">KB국민은행 여행 적금</div>
+            <div style="font-size:12px;color:var(--gray);margin-top:3px;">최대 연 5.0%, 여행 관련 소비 실적 시 우대금리 제공</div>
+          </div>
+        </div>
+        <div style="border:1.5px solid var(--border); border-radius:12px; padding:14px; display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#00B252;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:12px;">우리</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">우리은행 우리 적금</div>
+            <div style="font-size:12px;color:var(--gray);margin-top:3px;">자유 납입식, 목돈 마련 후 환전 시 우대 서비스 연계</div>
+          </div>
+        </div>
+        <div style="border:1.5px solid var(--border); border-radius:12px; padding:14px; display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center;">
+          <div style="width:40px;height:40px;border-radius:10px;background:#E60012;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:11px;">토스</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">토스뱅크 먼저 이자 적금</div>
+            <div style="font-size:12px;color:var(--gray);margin-top:3px;">가입 즉시 이자 먼저 지급, 연 최대 4.5% (조건 충족 시)</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--gray);margin-top:12px;">※ 위 내용은 교육 목적 예시입니다. 실제 금리·혜택은 각 은행 앱 또는 홈페이지에서 확인하세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>⚖️</span> 외화 예금 vs 원화 적금 — 어떤 것이 유리할까?</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+          <thead>
+            <tr style="background:var(--light-gray);">
+              <th style="padding:10px 12px; text-align:left; font-weight:700; color:var(--gray); border-bottom:2px solid var(--border);">구분</th>
+              <th style="padding:10px 12px; text-align:center; font-weight:700; color:var(--secondary); border-bottom:2px solid var(--border);">💴 외화 예금</th>
+              <th style="padding:10px 12px; text-align:center; font-weight:700; color:var(--primary); border-bottom:2px solid var(--border);">🏦 원화 적금</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 12px; color:var(--gray);">원금 보장</td>
+              <td style="padding:10px 12px; text-align:center; color:var(--danger); font-weight:700;">❌ 환율 변동 시 손실</td>
+              <td style="padding:10px 12px; text-align:center; color:var(--success); font-weight:700;">✅ 5,000만원 보장</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 12px; color:var(--gray);">이자 세금</td>
+              <td style="padding:10px 12px; text-align:center;">이자 15.4% 과세</td>
+              <td style="padding:10px 12px; text-align:center;">이자 15.4% 과세</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 12px; color:var(--gray);">환차익 세금</td>
+              <td style="padding:10px 12px; text-align:center; color:var(--success); font-weight:700;">✅ 비과세</td>
+              <td style="padding:10px 12px; text-align:center; color:var(--gray);">해당 없음</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px 12px; color:var(--gray);">금리 수준</td>
+              <td style="padding:10px 12px; text-align:center;">연 1~3% (낮음)</td>
+              <td style="padding:10px 12px; text-align:center;">연 3~5% (높음)</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px; color:var(--gray);">추천 상황</td>
+              <td style="padding:10px 12px; text-align:center; font-size:12px;">환율 상승 예상 시</td>
+              <td style="padding:10px 12px; text-align:center; font-size:12px;">안정적으로 모을 때</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="background:var(--primary-light); border-radius:12px; padding:14px; margin-top:14px;">
+        <p style="font-size:13px; color:var(--dark); line-height:1.7;">💡 <strong>전략 팁:</strong> 환율이 오를 것 같으면 외화 예금, 환율이 불안정하면 원화 적금으로 안전하게 모은 뒤 환율이 낮아질 때 환전하는 것이 현명합니다!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SECTION 5: 퀴즈 ══════════ -->
+<section id="quiz" class="section">
+  <div class="quiz-progress">
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+    </div>
+    <div class="quiz-progress-label" id="quizProgressLabel">0 / 8</div>
+  </div>
+
+  <div id="quizArea">
+    <div id="quizCard" class="quiz-card-inner">
+      <div id="quizCategory" class="quiz-category">환율</div>
+      <div id="quizQuestion" class="quiz-q"></div>
+      <div id="quizOptions" class="quiz-options"></div>
+      <div id="quizFeedback" class="quiz-feedback"></div>
+      <button id="quizNextBtn" class="quiz-next-btn" onclick="nextQuestion()">다음 문제 →</button>
+    </div>
+  </div>
+
+  <div id="scoreBoard" class="score-board">
+    <div id="scoreEmoji" class="score-emoji"></div>
+    <div id="scoreMain" class="score-main"></div>
+    <div class="score-label">점 / 8문제</div>
+    <div id="scoreMsg" class="score-msg"></div>
+    <button class="score-restart-btn" onclick="restartQuiz()">🔄 다시 도전!</button>
+  </div>
+</section>
+
+<!-- ══════════ SECTION 6: AI 도우미 ══════════ -->
+<section id="ai" class="section">
+  <div class="card" style="background: linear-gradient(135deg, #1D1D2E 0%, #2D2D42 100%); border:none;">
+    <div style="color:white; margin-bottom:16px;">
+      <div style="font-size:18px; font-weight:900; margin-bottom:4px;">🤖 AI 금융 도우미</div>
+      <div style="font-size:13px; opacity:0.7;">환율, 수수료, 외화 예금에 대해 무엇이든 물어보세요!</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.1); border-radius:12px; padding:14px; font-size:13px; color:rgba(255,255,255,0.8); line-height:1.6;">
+      💡 <strong style="color:white;">수업 활동:</strong> AI 질문 결과를 짝과 공유하고, AI의 답변이 정확한지 함께 검토해 보세요. AI도 틀릴 수 있습니다!
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>💬</span> 추천 질문 (클릭하면 바로 전송)</div>
+    <div class="ai-prompt-chips" id="promptChips">
+      <div class="chip" onclick="sendChip('환율이 100원 오르면 100만원 환전할 때 얼마나 더 필요한가요?')">환율 100원 오를 때 영향은?</div>
+      <div class="chip" onclick="sendChip('트래블 카드의 수익 구조를 쉽게 설명해주세요.')">트래블 카드 수익 구조</div>
+      <div class="chip" onclick="sendChip('외화 예금 환차익이 비과세인 이유가 뭔가요?')">환차익 비과세 이유</div>
+      <div class="chip" onclick="sendChip('DCC를 피하는 실제 방법을 단계별로 알려주세요.')">DCC 피하는 방법</div>
+      <div class="chip" onclick="sendChip('엔화가 약해지면(엔저) 일본 여행이 더 유리한 이유는?')">엔저일 때 여행 유리한 이유</div>
+      <div class="chip" onclick="sendChip('현금 환전, 트래블 카드, 일반 카드 중 어떤 것이 가장 절약이 되나요?')">환전 방법 비교</div>
+    </div>
+  </div>
+
+  <div class="ai-chat-box">
+    <div class="ai-chat-header">
+      <div class="ai-indicator"></div>
+      <div class="ai-chat-title">금융 AI 도우미</div>
+      <div class="ai-chat-subtitle">Claude API 연동</div>
+    </div>
+    <div class="ai-chat-messages" id="chatMessages">
+      <div class="ai-msg bot">
+        안녕하세요! 저는 금융 학습 AI 도우미입니다. 🏦<br>
+        오늘 배우는 <strong>환율, 수수료, 외화 예금</strong>에 대해 궁금한 점을 질문해주세요. 위의 추천 질문을 클릭하거나 직접 입력할 수도 있어요!
+      </div>
+    </div>
+    <div class="ai-chat-input-row">
+      <input type="text" class="ai-chat-input" id="chatInput" placeholder="질문을 입력하세요..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button class="ai-send-btn" id="sendBtn" onclick="sendMessage()">전송</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📝</span> AI 답변 평가 활동</div>
+    <p style="font-size:14px; color:var(--gray); line-height:1.6; margin-bottom:12px;">AI가 답변한 내용을 아래 기준으로 평가해 보세요. 짝과 함께 토론해보세요!</p>
+    <div style="display:grid; gap:8px;">
+      <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+        <input type="checkbox" style="width:18px;height:18px;cursor:pointer;"> AI 답변의 핵심 내용이 정확한가요?
+      </label>
+      <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+        <input type="checkbox" style="width:18px;height:18px;cursor:pointer;"> 수업 내용(교과서)과 일치하는 부분이 있나요?
+      </label>
+      <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+        <input type="checkbox" style="width:18px;height:18px;cursor:pointer;"> AI가 잘못 답변한 부분을 발견했나요?
+      </label>
+      <label style="display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer;">
+        <input type="checkbox" style="width:18px;height:18px;cursor:pointer;"> AI 답변에서 추가로 궁금한 점이 생겼나요?
+      </label>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const SPOT_DATA = [
+  { emoji: '🌆', name: '롯폰기 힐즈 전망대', desc: '도쿄타워와 도쿄 시내 야경을 구경할 수 있는 전망대', yenPrice: 1800, lastMonthRate: 920 },
+  { emoji: '🐼', name: '우에노 동물원', desc: '일본에서 가장 오래된 동물원, 자이언트 판다로 유명', yenPrice: 600, lastMonthRate: 920 },
+  { emoji: '🎡', name: '도쿄 디즈니씨', desc: '미국 외 처음 생긴 디즈니 테마파크, 야경이 유명', yenPrice: 10900, lastMonthRate: 920 },
+  { emoji: '⛩️', name: '아사쿠사 센소지', desc: '도쿄에서 가장 오래된 절로 전통 문화 체험 가능', yenPrice: 0, lastMonthRate: 920 },
+  { emoji: '🗼', name: '도쿄 타워', desc: '도쿄의 상징 철탑, 메인 덱과 톱 덱 전망 가능', yenPrice: 1200, lastMonthRate: 920 },
+  { emoji: '🛍️', name: '시부야 스크램블', desc: '세계에서 가장 복잡한 교차로, 쇼핑 중심지', yenPrice: 0, lastMonthRate: 920 }
+];
+
+let currentRate = 950;
+let lastMonthRate = 920;
+let selectedSpots = new Set();
+
+function updateRate(val) {
+  currentRate = parseInt(val);
+  const pct = ((val - 850) / (1050 - 850) * 100).toFixed(0);
+  document.getElementById('rateSlider').style.setProperty('--val', pct + '%');
+  document.getElementById('rateDisplay').textContent = currentRate.toLocaleString();
+  renderSpots();
+  updateRateAnalysis();
+  if (document.getElementById('currentRate2')) {
+    document.getElementById('currentRate2').value = currentRate;
+    calcSavings();
+  }
+}
+
+function renderSpots() {
+  const grid = document.getElementById('spotsGrid');
+  grid.innerHTML = '';
+  SPOT_DATA.forEach((spot, i) => {
+    const krwPrice = Math.round(spot.yenPrice * currentRate / 100);
+    const lastPrice = Math.round(spot.yenPrice * lastMonthRate / 100);
+    const diff = krwPrice - lastPrice;
+    const diffClass = diff > 0 ? 'up' : (diff < 0 ? 'down' : '');
+    const diffText = diff > 0 ? `▲ +${diff.toLocaleString()}원` : (diff < 0 ? `▼ ${diff.toLocaleString()}원` : '변동없음');
+    const priceText = krwPrice === 0 ? '무료' : krwPrice.toLocaleString() + '원';
+    const isSelected = selectedSpots.has(i);
+    grid.innerHTML += `
+      <div class="spot-card ${isSelected ? 'selected' : ''}" onclick="toggleSpot(${i})">
+        <div class="spot-emoji">${spot.emoji}</div>
+        <div class="spot-info">
+          <div class="spot-name">${spot.name}</div>
+          <div class="spot-desc">${spot.desc}</div>
+          <div class="spot-price-row">
+            <span class="spot-yen">¥${spot.yenPrice.toLocaleString()}</span>
+            <span class="spot-krw">${priceText}</span>
+          </div>
+          ${spot.yenPrice > 0 ? `<div class="spot-diff ${diffClass}">${diffText} (전월 대비)</div>` : ''}
+        </div>
+      </div>`;
+  });
+  updateTotalBudget();
+}
+
+function toggleSpot(i) {
+  if (selectedSpots.has(i)) selectedSpots.delete(i);
+  else selectedSpots.add(i);
+  renderSpots();
+}
+
+function updateTotalBudget() {
+  let total = 0;
+  selectedSpots.forEach(i => {
+    total += Math.round(SPOT_DATA[i].yenPrice * currentRate / 100);
+  });
+  document.getElementById('totalBudget').textContent = total.toLocaleString() + '원';
+}
+
+function updateRateAnalysis() {
+  const diff = currentRate - lastMonthRate;
+  const sampleYen = 50000;
+  const extraCost = Math.round(sampleYen * Math.abs(diff) / 100);
+  document.getElementById('rateChange').textContent = (diff > 0 ? '+' : '') + diff + '원';
+  document.getElementById('extraCost').textContent = extraCost.toLocaleString() + '원';
+
+  const analysisDiv = document.getElementById('rateAnalysis');
+  const direction = diff > 0 ? '상승' : (diff < 0 ? '하락' : '변동없음');
+  const dirColor = diff > 0 ? 'var(--danger)' : 'var(--success)';
+  const dirEmoji = diff > 0 ? '📈' : (diff < 0 ? '📉' : '➡️');
+  analysisDiv.innerHTML = `
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+      <div style="background:var(--light-gray);border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-size:12px;color:var(--gray);margin-bottom:4px;">전월 환율</div>
+        <div style="font-size:20px;font-weight:900;color:var(--dark);font-family:'Nunito';">${lastMonthRate}원</div>
+      </div>
+      <div style="background:var(--light-gray);border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-size:12px;color:var(--gray);margin-bottom:4px;">현재 환율</div>
+        <div style="font-size:20px;font-weight:900;color:var(--primary);font-family:'Nunito';">${currentRate}원</div>
+      </div>
+      <div style="background:var(--light-gray);border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-size:12px;color:var(--gray);margin-bottom:4px;">변동 ${dirEmoji}</div>
+        <div style="font-size:20px;font-weight:900;color:${dirColor};font-family:'Nunito';">${direction} ${Math.abs(diff)}원</div>
+      </div>
+    </div>`;
+}
+
+function calcFees() {
+  const amountYen = parseFloat(document.getElementById('payAmount').value) || 0;
+  const amountKRW = Math.round(amountYen * currentRate / 100);
+  const feeRate = 0.025;
+  const feeAmt = Math.round(amountKRW * feeRate);
+  const normalTotal = amountKRW + feeAmt;
+
+  document.getElementById('normalTotal').textContent = normalTotal.toLocaleString() + '원';
+  document.getElementById('normalFee').textContent = `수수료 ${feeAmt.toLocaleString()}원 (2.5%)`;
+  document.getElementById('travelTotal').textContent = amountKRW.toLocaleString() + '원';
+  document.getElementById('feeSave').textContent = feeAmt.toLocaleString() + '원 절약!';
+}
+
+function toggleFeeCard(n) {
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById('fc'+i).classList.toggle('active-card', i === n);
+  }
+}
+
+let currentScenario = 1;
+function selectScenario(n) {
+  currentScenario = n;
+  document.getElementById('sc1').classList.toggle('active-sc', n === 1);
+  document.getElementById('sc2').classList.toggle('active-sc', n === 2);
+  if (n === 2) {
+    document.getElementById('futureRate').value = 920;
+  } else {
+    document.getElementById('futureRate').value = 980;
+  }
+  calcSavings();
+}
+
+function calcSavings() {
+  const investKRW = parseFloat(document.getElementById('investKRW').value) || 0;
+  const curRate = parseFloat(document.getElementById('currentRate2').value) || 950;
+  const futRate = parseFloat(document.getElementById('futureRate').value) || 980;
+  const annualRate = parseFloat(document.getElementById('depositRate').value) || 2.5;
+
+  const buyYen = Math.round(investKRW / curRate * 100);
+  const grossInterest = Math.round(buyYen * (annualRate / 100));
+  const taxOnInterest = Math.round(grossInterest * 0.154);
+  const netInterest = grossInterest - taxOnInterest;
+  const netInterestKRW = Math.round(netInterest * futRate / 100);
+  const returnKRW = Math.round(buyYen * futRate / 100);
+  const profit = returnKRW + netInterestKRW - investKRW;
+  const profitClass = profit >= 0 ? 'profit' : 'loss';
+  const profitText = profit >= 0 ? `+${profit.toLocaleString()}원 이익 (환차익)` : `${profit.toLocaleString()}원 손실 (환차손)`;
+
+  document.getElementById('savingsResult').innerHTML = `
+    <div class="timeline-header">
+      <div><div class="tl-label">최종 수익/손실</div><div class="tl-value">${profit >= 0 ? '+' : ''}${profit.toLocaleString()}원</div></div>
+      <div style="text-align:right;"><div class="tl-label">총 회수금액</div><div style="font-size:22px;font-weight:700;">${(returnKRW + netInterestKRW).toLocaleString()}원</div></div>
+    </div>
+    <div class="timeline-rows">
+      <div class="tl-row header"><span>항목</span><span>금액</span><span>비율/세율</span><span>비고</span></div>
+      <div class="tl-row"><span>💰 원화 투자</span><span style="font-family:'Nunito';font-weight:700;">${investKRW.toLocaleString()}원</span><span>-</span><span>환율 ${curRate}원/100엔</span></div>
+      <div class="tl-row"><span>💴 구매 엔화</span><span style="font-family:'Nunito';font-weight:700;">¥${buyYen.toLocaleString()}</span><span>-</span><span>외화 예금 입금</span></div>
+      <div class="tl-row"><span>📈 이자 (세후)</span><span style="font-family:'Nunito';font-weight:700;" class="${netInterestKRW >= 0 ? 'profit' : 'loss'}">${netInterestKRW.toLocaleString()}원</span><span>15.4% 과세</span><span>이자소득세 부과</span></div>
+      <div class="tl-row"><span>🔄 원화 환산</span><span style="font-family:'Nunito';font-weight:700;">${returnKRW.toLocaleString()}원</span><span>환율 ${futRate}원/100엔</span><span>여행 시점 환율</span></div>
+      <div class="tl-row" style="background:${profit >= 0 ? 'var(--success-light)' : 'var(--danger-light)'};">
+        <span style="font-weight:700;">🏆 최종 손익</span>
+        <span class="${profitClass}" style="font-family:'Nunito';font-weight:900;">${profit >= 0 ? '+' : ''}${profit.toLocaleString()}원</span>
+        <span class="${profitClass}" style="font-weight:700;">${((profit/investKRW)*100).toFixed(1)}%</span>
+        <span>${profitText}</span>
+      </div>
+    </div>`;
+}
+
+const QUIZ_DATA = [
+  { cat: '환율 기초', q: '원/100엔 환율이 950원에서 980원으로 올랐습니다. 이것은 무엇을 의미하나요?', opts: ['원화 강세, 엔화 약세', '원화 약세, 엔화 강세', '환율 변동 없음', '두 나라 경제 동일'], ans: 1, fb: '✅ 원/100엔이 올랐다는 것은 같은 엔화를 사는 데 원화가 더 필요하다는 뜻이므로, 원화 가치가 떨어지고(약세) 엔화 가치가 올라간(강세) 것입니다. 일본 여행 비용이 더 비싸집니다!' },
+  { cat: '수수료', q: '트래블 카드가 환전 수수료 0원이 가능한 핵심 이유는 무엇인가요?', opts: ['정부 지원을 받기 때문', '현지 가맹점으로부터 수수료를 받는 새로운 수익 구조', '이용자 수수료를 나중에 청구하기 때문', '손해를 감수하고 서비스 제공'], ans: 1, fb: '✅ 트래블 카드는 자체 클라우드 결제 시스템으로 중간 수수료를 제거하고, 대신 현지 가맹점으로부터 수수료를 받는 혁신적인 수익 구조를 만들었습니다!' },
+  { cat: 'DCC', q: 'DCC(원화결제서비스)를 피하려면 결제 시 어떻게 해야 하나요?', opts: ['원화(KRW)로 결제 선택', '현지통화(JPY 엔화)로 결제 선택', '신용카드 대신 체크카드 사용', '트래블 카드로만 결제'], ans: 1, fb: '✅ DCC 화면이 뜨면 반드시 현지 통화(JPY)를 선택하세요! 원화 선택 시 3~8%의 추가 수수료가 붙습니다. 트래블 카드도 DCC를 선택하면 수수료가 발생합니다.' },
+  { cat: '외화 예금', q: '외화 예금의 환차익에 대한 설명으로 올바른 것은?', opts: ['이자소득세 15.4% 과세', '비과세 (세금 없음)', '종합소득세로 신고해야 함', '무조건 이익이 발생함'], ans: 1, fb: '✅ 외화 예금의 환차익(환율 변동으로 인한 이익)은 비과세입니다! 다만 이자소득에는 15.4%의 세금이 붙습니다. 또한 환율이 떨어지면 손실이 발생할 수 있어 위험도 있습니다.' },
+  { cat: '환율 계산', q: '100만원으로 현재 환율 950원/100엔일 때 살 수 있는 엔화는?', opts: ['약 90,000엔', '약 95,238엔', '약 100,000엔', '약 105,263엔'], ans: 1, fb: '✅ 1,000,000원 ÷ (950원/100엔) = 1,000,000 × 100 / 950 ≈ 105,263엔이 아니라, 1,000,000 / 9.5 ≈ 105,263엔입니다. 잠깐! 100엔=950원이므로 1엔=9.5원, 따라서 1,000,000 / 9.5 ≈ 105,263엔입니다.' },
+  { cat: '수수료', q: 'ATM 출금 수수료가 가장 높은 이유는 무엇인가요?', opts: ['ATM 기계 유지비가 비싸서', '해외 ATM 수수료 + 카드사 수수료가 중복으로 부과되기 때문', '현금이 더 가치있어서', '법으로 정해진 비율이라서'], ans: 1, fb: '✅ ATM 출금 시에는 현지 ATM 운영사의 수수료와 국내 카드사의 해외 이용 수수료가 중복으로 부과됩니다. 그래서 2~4%로 가장 높습니다. 가능하면 현금 환전이나 트래블 카드 사용을 권장합니다.' },
+  { cat: '환율 활용', q: '환율이 오를 것으로 예상될 때 가장 유리한 행동은?', opts: ['지금 당장 여행가기', '환율이 더 오를 때까지 기다리기', '지금 미리 엔화로 환전하거나 외화 예금 가입', '여행 포기하기'], ans: 2, fb: '✅ 환율이 오를 것 같으면 지금 미리 엔화로 환전해두거나, 외화 예금에 가입하면 나중에 더 높은 환율로 이익을 볼 수 있습니다. 이것이 바로 환차익을 노리는 전략입니다!' },
+  { cat: '종합', q: '현명한 도쿄 여행 자금 관리 방법으로 가장 올바르지 않은 것은?', opts: ['환율이 낮을 때 미리 환전한다', '트래블 카드를 준비한다', '해외 결제 시 항상 원화(KRW)를 선택한다', '외화 예금으로 환차익을 노린다'], ans: 2, fb: '✅ 해외 결제 시 원화(KRW)를 선택하는 것은 DCC로 추가 수수료(3~8%)가 발생하므로 가장 불리합니다. 항상 현지 통화(JPY)로 결제해야 합니다!' }
+];
+
+let quizIdx = 0, quizScore = 0, answered = false;
+
+function renderQuiz() {
+  if (quizIdx >= QUIZ_DATA.length) { showScore(); return; }
+  const q = QUIZ_DATA[quizIdx];
+  document.getElementById('quizProgressFill').style.width = (quizIdx / QUIZ_DATA.length * 100) + '%';
+  document.getElementById('quizProgressLabel').textContent = quizIdx + ' / ' + QUIZ_DATA.length;
+  document.getElementById('quizCategory').textContent = q.cat;
+  document.getElementById('quizQuestion').textContent = q.q;
+  const optsDiv = document.getElementById('quizOptions');
+  optsDiv.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    optsDiv.innerHTML += `<button class="quiz-opt" onclick="answerQuiz(${i})" id="qo${i}"><span class="quiz-opt-num">${i+1}</span>${opt}</button>`;
+  });
+  document.getElementById('quizFeedback').style.display = 'none';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizNextBtn').style.display = 'none';
+  answered = false;
+}
+
+function answerQuiz(i) {
+  if (answered) return;
+  answered = true;
+  const q = QUIZ_DATA[quizIdx];
+  const correct = i === q.ans;
+  if (correct) quizScore++;
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.ans) btn.classList.add('correct');
+    if (idx === i && !correct) btn.classList.add('wrong');
+  });
+  const fb = document.getElementById('quizFeedback');
+  fb.className = 'quiz-feedback ' + (correct ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = (correct ? '🎉 ' : '❌ ') + q.fb;
+  fb.style.display = 'block';
+  document.getElementById('quizNextBtn').style.display = 'block';
+}
+
+function nextQuestion() {
+  quizIdx++;
+  renderQuiz();
+}
+
+function showScore() {
+  document.getElementById('quizArea').style.display = 'none';
+  const sb = document.getElementById('scoreBoard');
+  sb.style.display = 'block';
+  const pct = quizScore / QUIZ_DATA.length;
+  const emoji = pct === 1 ? '🏆' : (pct >= 0.75 ? '🎉' : (pct >= 0.5 ? '👍' : '📚'));
+  const msg = pct === 1 ? '완벽합니다! 금융 전문가 인증!' : (pct >= 0.75 ? '훌륭해요! 거의 다 맞혔어요!' : (pct >= 0.5 ? '잘 했어요! 한 번 더 도전해봐요!' : '더 열심히 공부해봐요! 다시 도전!'));
+  document.getElementById('scoreEmoji').textContent = emoji;
+  document.getElementById('scoreMain').textContent = quizScore;
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('quizProgressFill').style.width = '100%';
+  document.getElementById('quizProgressLabel').textContent = QUIZ_DATA.length + ' / ' + QUIZ_DATA.length;
+}
+
+function restartQuiz() {
+  quizIdx = 0; quizScore = 0; answered = false;
+  document.getElementById('quizArea').style.display = 'block';
+  document.getElementById('scoreBoard').style.display = 'none';
+  renderQuiz();
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addMessage(msg, 'user');
+  input.value = '';
+  document.getElementById('sendBtn').disabled = true;
+
+  const typingId = addTyping();
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `당신은 한국 특성화 상업고등학교 금융일반 수업을 돕는 AI 도우미입니다.
+학생들이 "도쿄 여행"을 주제로 환율, 해외 수수료, 외화 예금을 배우고 있습니다.
+고등학생 수준에 맞는 쉽고 친근한 말투로, 200자 이내로 핵심만 답변하세요.
+수식이 필요하면 간단한 예시 숫자로 설명하세요. 이모지를 1~2개 사용하세요.`,
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+    const data = await response.json();
+    removeTyping(typingId);
+    const text = data.content?.map(c => c.text || '').join('') || '죄송합니다, 답변을 가져오지 못했습니다.';
+    addMessage(text, 'bot');
+  } catch (e) {
+    removeTyping(typingId);
+    addMessage('⚠️ AI 연결에 문제가 발생했습니다. 잠시 후 다시 시도해주세요.', 'bot');
+  }
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function addMessage(text, role) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'ai-msg ' + role;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const id = 'typing-' + Date.now();
+  const div = document.createElement('div');
+  div.id = id;
+  div.className = 'ai-msg bot';
+  div.innerHTML = '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return id;
+}
+
+function removeTyping(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function sendChip(text) {
+  document.getElementById('chatInput').value = text;
+  sendMessage();
+  showSection('ai');
+}
+
+function switchPart(n) {
+  document.getElementById('part1').style.display = n === 1 ? 'block' : 'none';
+  document.getElementById('part2').style.display = n === 2 ? 'block' : 'none';
+  const btn1 = document.getElementById('partBtn1');
+  const btn2 = document.getElementById('partBtn2');
+  if (n === 1) {
+    btn1.style.borderColor = 'var(--success)'; btn1.style.background = 'var(--success-light)';
+    btn1.querySelector('div:nth-child(2)').style.color = 'var(--success)';
+    btn2.style.borderColor = 'var(--border)'; btn2.style.background = 'var(--white)';
+    btn2.querySelector('div:nth-child(2)').style.color = 'var(--gray)';
+  } else {
+    btn2.style.borderColor = 'var(--primary)'; btn2.style.background = 'var(--primary-light)';
+    btn2.querySelector('div:nth-child(2)').style.color = 'var(--primary)';
+    btn1.style.borderColor = 'var(--border)'; btn1.style.background = 'var(--white)';
+    btn1.querySelector('div:nth-child(2)').style.color = 'var(--gray)';
+  }
+}
+
+let depositType = 'deposit';
+function switchDepositType(type) {
+  depositType = type;
+  const b1 = document.getElementById('typeBtn1');
+  const b2 = document.getElementById('typeBtn2');
+  if (type === 'deposit') {
+    b1.style.background = 'var(--secondary)'; b1.style.color = 'white';
+    b2.style.background = 'transparent'; b2.style.color = 'var(--gray)';
+    document.getElementById('principalLabel').textContent = '예치 금액 (원)';
+  } else {
+    b2.style.background = 'var(--primary)'; b2.style.color = 'white';
+    b1.style.background = 'transparent'; b1.style.color = 'var(--gray)';
+    document.getElementById('principalLabel').textContent = '월 납입액 (원)';
+  }
+  calcKRWSavings();
+}
+
+function calcKRWSavings() {
+  const principal = parseFloat(document.getElementById('krwPrincipal').value) || 0;
+  const rate = parseFloat(document.getElementById('krwRate').value) || 0;
+  const months = parseInt(document.getElementById('krwMonths').value) || 0;
+  const goal = parseFloat(document.getElementById('travelGoal').value) || 0;
+
+  let grossInterest, totalPrincipal;
+  if (depositType === 'deposit') {
+    grossInterest = Math.round(principal * (rate / 100) * (months / 12));
+    totalPrincipal = principal;
+  } else {
+    totalPrincipal = principal * months;
+    grossInterest = Math.round(totalPrincipal * (rate / 100) * 0.5);
+  }
+  const tax = Math.round(grossInterest * 0.154);
+  const netInterest = grossInterest - tax;
+  const totalReceive = totalPrincipal + netInterest;
+  const achieved = totalReceive >= goal;
+  const shortfall = goal - totalReceive;
+
+  const typeLabel = depositType === 'deposit' ? '예금' : '적금';
+  const principalLabel = depositType === 'deposit' ? '예치 원금' : `월 ${principal.toLocaleString()}원 × ${months}개월`;
+
+  document.getElementById('krwSavingsResult').innerHTML = `
+    <div class="result-timeline" style="margin-bottom:12px;">
+      <div class="timeline-header" style="background: linear-gradient(135deg, var(--secondary) 0%, #5B9AFF 100%);">
+        <div><div class="tl-label">${typeLabel} 만기 수령액</div><div class="tl-value">${totalReceive.toLocaleString()}원</div></div>
+        <div style="text-align:right;"><div class="tl-label">세후 이자</div><div style="font-size:22px;font-weight:700;">+${netInterest.toLocaleString()}원</div></div>
+      </div>
+      <div class="timeline-rows">
+        <div class="tl-row header"><span>항목</span><span>금액</span><span>비율</span><span>비고</span></div>
+        <div class="tl-row"><span>💰 ${principalLabel}</span><span style="font-family:'Nunito';font-weight:700;">${totalPrincipal.toLocaleString()}원</span><span>-</span><span>원금</span></div>
+        <div class="tl-row"><span>📈 세전 이자</span><span style="font-family:'Nunito';font-weight:700;">${grossInterest.toLocaleString()}원</span><span>연 ${rate}%</span><span>${months}개월</span></div>
+        <div class="tl-row"><span>🏛️ 이자소득세</span><span style="font-family:'Nunito';font-weight:700; color:var(--danger);">-${tax.toLocaleString()}원</span><span>15.4%</span><span>원천징수</span></div>
+        <div class="tl-row" style="background:var(--secondary-light);">
+          <span style="font-weight:700;">🏆 최종 수령액</span>
+          <span style="font-family:'Nunito';font-weight:900; color:var(--secondary);">${totalReceive.toLocaleString()}원</span>
+          <span style="color:var(--success);font-weight:700;">+${((netInterest/totalPrincipal)*100).toFixed(2)}%</span>
+          <span>세후 실수익률</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:${achieved ? 'var(--success-light)' : 'var(--danger-light)'}; border:2px solid ${achieved ? '#A7F3D0' : '#FECACA'}; border-radius:12px; padding:14px; text-align:center;">
+      <div style="font-size:24px; margin-bottom:6px;">${achieved ? '🎉' : '📊'}</div>
+      <div style="font-size:15px; font-weight:700; color:${achieved ? 'var(--success)' : 'var(--danger)'};">
+        여행 목표 ${goal.toLocaleString()}원 ${achieved ? '달성!' : '미달성'}
+      </div>
+      <div style="font-size:13px; color:var(--gray); margin-top:4px;">
+        ${achieved ? `목표보다 ${(totalReceive - goal).toLocaleString()}원 더 모을 수 있어요!` : `${Math.abs(shortfall).toLocaleString()}원 더 필요합니다.`}
+      </div>
+    </div>`;
+}
+
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = ['intro', 'savings', 'fees', 'exchange', 'quiz', 'ai'];
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns[tabs.indexOf(id)]?.classList.add('active');
+}
+
+// init
+renderSpots();
+updateRateAnalysis();
+calcFees();
+calcSavings();
+calcKRWSavings();
+renderQuiz();
+</script>
+</body>
+</html>
